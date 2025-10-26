@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Loan Department">
+  <listeners>
+  <listener class-name= "testNg.Listeners"/>
+  </listeners>
+<!-- <parameter name="URL" value="qaclickacademy.com"/> this is global level -->
+	<test thread-count="5" name="Personal Loan"> <!-- this one modual-->
+	<parameter name="URL" value="demo.com"/>
+	<parameter name="UserName" value="12345"></parameter>
+		<classes>
+			<class name="testNg.Day1" />
+			<class name="testNg.Day2" />
+
+		</classes>
+	</test> <!-- Test -->
+	<test name="Car Loan"> <!-- This is another modual-->
+		<classes>
+			<class name="testNg.Day3">
+				<methods><!-- this is how we exclude the method which we dont
+					need-->
+					<exclude name="mobileLoginCarLoan" />
+				</methods>
+			</class>
+			<class name="testNg.Day4">
+				<methods>
+					<include name="mobileLoginHomeLoan" /> <!-- if we want to run
+					only few testcases out of 
+ 100 test cases we use include key word 
+ && name = "mobile.* with a consistant or common name" 
+ is used for which method is starts with mobile word	-->
+				</methods>
+			</class> <!--
+			TestNG comments-->
+		</classes>
+
+	</test>
+</suite> <!--
+Suite -->
